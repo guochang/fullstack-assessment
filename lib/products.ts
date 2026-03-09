@@ -8,6 +8,7 @@ export interface Product {
   title: string;
   categoryName: string;
   retailerSku: string;
+  retailPrice?: number;
   categoryId: number;
   subCategoryName: string;
 }
@@ -48,7 +49,9 @@ export class ProductService {
         (p) =>
           p.title.toLowerCase().includes(searchLower) ||
           p.categoryName.toLowerCase().includes(searchLower) ||
-          p.subCategoryName.toLowerCase().includes(searchLower)
+          p.subCategoryName.toLowerCase().includes(searchLower) ||
+          p.retailerSku.toLowerCase().includes(searchLower) ||
+          p.featureBullets?.some((b) => b.toLowerCase().includes(searchLower))
       );
     }
 
